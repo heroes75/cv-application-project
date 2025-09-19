@@ -16,9 +16,17 @@ const initialState = [
   {
     schoolName: "",
     titleOfStudy: "Certification Développeur Web Full Stack",
-    startOfStudy: new Date(),
+    startOfStudy: `${new Date().getFullYear()}-${(new Date().getMonth() + 1 < 10 ? "0" : "") + (new Date().getMonth() + 1)}-${new Date().getDate()}`,
     endOfStudy: new Date(),
-    key: "edu1",
+    key: 0,
+    section: "education",
+  },
+  {
+    schoolName: "",
+    titleOfStudy: "Certification Développeur Web Full Stack",
+    startOfStudy: `${new Date().getFullYear()}-${(new Date().getMonth() + 1 < 10 ? "0" : "") + (new Date().getMonth() + 1)}-${new Date().getDate()}`,
+    endOfStudy: new Date(),
+    key: 1,
     section: "education",
   },
 ];
@@ -26,20 +34,51 @@ const initialState = [
 function App() {
   const [inputs, setInput] = useState(initialState);
   const [mode, setMode] = useState("input");
+  const educationOnly = inputs.filter(el => el.section === "education")
+  let nextIdOfEducation = educationOnly.length
+  function handleSchoolName(e, key) {
+    setInput(inputs.map(el => {
+      if(el.key === key) {
+        return {...el, schoolName: e.target.value}
+      } else {
+        return el
+      }
+    }))
+  }
+  function handleTitleOfStudy(e, key) {
+    setInput(inputs.map(el => {
+      if(el.key === key) {
+        return {...el, titleOfStudy: e.target.value}
+      } else {
+        return el
+      }
+    }))
+  }
+   function handleStartOfStudy(e, key) {
+    setInput(inputs.map(el => {
+      if(el.key === key) {
+        return {...el, startOfStudy: e.target.value}
+      } else {
+        return el
+      }
+    }))
+  }
+  function add() {
+    setInput([...inputs, {
+    schoolName: "",
+    titleOfStudy: "",
+    startOfStudy: `${new Date().getFullYear()}-${(new Date().getMonth() + 1 < 10 ? "0" : "") + (new Date().getMonth() + 1)}-${new Date().getDate()}`,
+    endOfStudy: new Date(),
+    key: nextIdOfEducation++,
+    section: "education",
+  }])
+  }
+
   function handleFirstName(e) {
     const copyOfInputs = [...inputs];
     const profile = copyOfInputs[0];
     profile.firstName = e.target.value;
     setInput(copyOfInputs);
-  }
-
-  function handleSchoolName(e, key) {
-    const copyOfInputs = inputs
-    const target = copyOfInputs.filter(el => el.key === key)
-    console.log(target[0].schoolName);
-    target[0].schoolName = e.target.value
-    console.log(target[0].schoolName);
-    setInput(copyOfInputs)
   }
   function handleLastName(e) {
     const copyOfInputs = [...inputs];
@@ -68,7 +107,6 @@ function App() {
     setInput(copyOfInputs);
   }
 
-  const educationOnly = inputs.filter(el => el.section === "education")
   return (
     <>
       <Header
@@ -85,7 +123,7 @@ function App() {
         address={inputs[0].address}
       />
       <main>
-        <Education handleSchoolName={handleSchoolName} mode={mode} inputs={educationOnly} />
+        <Education addNewSection={add} handleStartOfStudy={handleStartOfStudy} handleTitleOfStudy={handleTitleOfStudy} handleSchoolName={handleSchoolName} mode={mode} inputs={educationOnly} />
       </main>
       <button onClick={() => setMode(mode === "input" ? "preview" : "input")}>
         {mode === "input" ? "Submit" : "Edit"}

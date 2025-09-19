@@ -1,6 +1,6 @@
 import { Fragment } from "react";
 
-export default function Education({ mode, inputs, handleSchoolName }) {
+export default function Education({ mode, inputs, handleSchoolName, handleTitleOfStudy, handleStartOfStudy, addNewSection }) {
   if (mode === "preview") {
     return (
       <article>
@@ -8,7 +8,7 @@ export default function Education({ mode, inputs, handleSchoolName }) {
         <ul>
           {inputs.map((el) => (
             <li key={el.key} className="exp">
-              <span className="periode">2017 - 2018</span>
+              <span className="periode">{el.startOfStudy[5]+el.startOfStudy[6]+"-"+el.startOfStudy[2]+el.startOfStudy[3]} - 2018</span>
               <span className="desc">
                 {el.titleOfStudy},{" "}
                 <span>{el.schoolName}</span>
@@ -35,11 +35,11 @@ export default function Education({ mode, inputs, handleSchoolName }) {
             </div>
             <div className="input-profile">
               <label htmlFor="title-of-study">Title of study</label>
-              <input type="text" name="title-of-study" id="title-of-study" />
+              <input value={el.titleOfStudy} onChange={(e) => handleTitleOfStudy(e, el.key)} type="text" name="title-of-study" id="title-of-study" />
             </div>
             <div className="input-profile">
               <label htmlFor="start-date">Start date of study</label>
-              <input type="date" name="start-date" id="start-date" />
+              <input value={el.startOfStudy} onChange={(e) => handleStartOfStudy(e, el.key)} type="date" name="start-date" id="start-date" />
             </div>
             <div className="input-profile">
               <label htmlFor="end-date">End date of study</label>
@@ -47,7 +47,7 @@ export default function Education({ mode, inputs, handleSchoolName }) {
             </div>
           </Fragment>
         ))}
-        <button>ADD</button>
+        <button onClick={addNewSection}>ADD</button>
       </>
     );
   }
