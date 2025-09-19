@@ -1,6 +1,15 @@
 import { Fragment } from "react";
 
-export default function Education({ mode, inputs, handleSchoolName, handleTitleOfStudy, handleStartOfStudy, addNewSection }) {
+export default function Education({
+  mode,
+  inputs,
+  handleSchoolName,
+  handleTitleOfStudy,
+  handleStartOfStudy,
+  handleEndOfStudy,
+  handleRemoveOfEducationSection,
+  addNewSection,
+}) {
   if (mode === "preview") {
     return (
       <article>
@@ -8,10 +17,21 @@ export default function Education({ mode, inputs, handleSchoolName, handleTitleO
         <ul>
           {inputs.map((el) => (
             <li key={el.key} className="exp">
-              <span className="periode">{el.startOfStudy[5]+el.startOfStudy[6]+"-"+el.startOfStudy[2]+el.startOfStudy[3]} - 2018</span>
+              <span className="periode">
+                {el.startOfStudy[5] +
+                  el.startOfStudy[6] +
+                  "-" +
+                  el.startOfStudy[2] +
+                  el.startOfStudy[3]}{" "}
+                -{" "}
+                {el.endOfStudy[5] +
+                  el.endOfStudy[6] +
+                  "-" +
+                  el.endOfStudy[2] +
+                  el.endOfStudy[3]}
+              </span>
               <span className="desc">
-                {el.titleOfStudy},{" "}
-                <span>{el.schoolName}</span>
+                {el.titleOfStudy}, <span>{el.schoolName}</span>
               </span>
             </li>
           ))}
@@ -35,16 +55,37 @@ export default function Education({ mode, inputs, handleSchoolName, handleTitleO
             </div>
             <div className="input-profile">
               <label htmlFor="title-of-study">Title of study</label>
-              <input value={el.titleOfStudy} onChange={(e) => handleTitleOfStudy(e, el.key)} type="text" name="title-of-study" id="title-of-study" />
+              <input
+                value={el.titleOfStudy}
+                onChange={(e) => handleTitleOfStudy(e, el.key)}
+                type="text"
+                name="title-of-study"
+                id="title-of-study"
+              />
             </div>
             <div className="input-profile">
               <label htmlFor="start-date">Start date of study</label>
-              <input value={el.startOfStudy} onChange={(e) => handleStartOfStudy(e, el.key)} type="date" name="start-date" id="start-date" />
+              <input
+                value={el.startOfStudy}
+                onChange={(e) => handleStartOfStudy(e, el.key)}
+                type="date"
+                name="start-date"
+                id="start-date"
+              />
             </div>
             <div className="input-profile">
               <label htmlFor="end-date">End date of study</label>
-              <input type="date" name="end-date" id="end-date" />
+              <input
+                value={el.endOfStudy}
+                onChange={(e) => handleEndOfStudy(e, el.key)}
+                type="date"
+                name="end-date"
+                id="end-date"
+              />
             </div>
+            <button onClick={() => handleRemoveOfEducationSection(el.key)}>
+              remove
+            </button>
           </Fragment>
         ))}
         <button onClick={addNewSection}>ADD</button>

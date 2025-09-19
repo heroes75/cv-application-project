@@ -4,6 +4,7 @@ import { useState } from "react";
 import "./App.css";
 import Header from "./components/header";
 import Education from "./components/education";
+import Experience from "./components/experience";
 
 const initialState = [
   { 
@@ -18,16 +19,17 @@ const initialState = [
     titleOfStudy: "Certification Développeur Web Full Stack",
     startOfStudy: `${new Date().getFullYear()}-${(new Date().getMonth() + 1 < 10 ? "0" : "") + (new Date().getMonth() + 1)}-${new Date().getDate()}`,
     endOfStudy: new Date(),
-    key: 0,
+    key: "educ-0",
     section: "education",
   },
   {
-    schoolName: "",
-    titleOfStudy: "Certification Développeur Web Full Stack",
-    startOfStudy: `${new Date().getFullYear()}-${(new Date().getMonth() + 1 < 10 ? "0" : "") + (new Date().getMonth() + 1)}-${new Date().getDate()}`,
-    endOfStudy: new Date(),
-    key: 1,
-    section: "education",
+    companyName: "",
+    positionTitle: "",
+    mainResponsibility: "",
+    startOfJob: `${new Date().getFullYear()}-${(new Date().getMonth() + 1 < 10 ? "0" : "") + (new Date().getMonth() + 1)}-${new Date().getDate()}`,
+    endOfJob: new Date(),
+    key: "exp-0",
+    section: "experience",
   },
 ];
 
@@ -35,11 +37,21 @@ function App() {
   const [inputs, setInput] = useState(initialState);
   const [mode, setMode] = useState("input");
   const educationOnly = inputs.filter(el => el.section === "education")
+  const experiencenOnly = inputs.filter(el => el.section === "experience")
   let nextIdOfEducation = educationOnly.length
   function handleSchoolName(e, key) {
     setInput(inputs.map(el => {
       if(el.key === key) {
         return {...el, schoolName: e.target.value}
+      } else {
+        return el
+      }
+    }))
+  }
+  function handleCompanyName(e, key) {
+    setInput(inputs.map(el => {
+      if(el.key === key) {
+        return {...el, companyName: e.target.value}
       } else {
         return el
       }
@@ -54,7 +66,7 @@ function App() {
       }
     }))
   }
-   function handleStartOfStudy(e, key) {
+  function handleStartOfStudy(e, key) {
     setInput(inputs.map(el => {
       if(el.key === key) {
         return {...el, startOfStudy: e.target.value}
@@ -63,13 +75,25 @@ function App() {
       }
     }))
   }
-  function add() {
+  function handleEndOfStudy(e, key) {
+    setInput(inputs.map(el => {
+      if(el.key === key) {
+        return {...el, endOfStudy: e.target.value}
+      } else {
+        return el
+      }
+    }))
+  }
+  function handleRemoveOfEducationSection(key) {
+    setInput(inputs.filter(el => el.key !== key))
+  }
+  function addEducationSection() {
     setInput([...inputs, {
     schoolName: "",
     titleOfStudy: "",
     startOfStudy: `${new Date().getFullYear()}-${(new Date().getMonth() + 1 < 10 ? "0" : "") + (new Date().getMonth() + 1)}-${new Date().getDate()}`,
     endOfStudy: new Date(),
-    key: nextIdOfEducation++,
+    key: "educ-" + nextIdOfEducation++,
     section: "education",
   }])
   }
@@ -123,7 +147,8 @@ function App() {
         address={inputs[0].address}
       />
       <main>
-        <Education addNewSection={add} handleStartOfStudy={handleStartOfStudy} handleTitleOfStudy={handleTitleOfStudy} handleSchoolName={handleSchoolName} mode={mode} inputs={educationOnly} />
+        <Education addNewSection={addEducationSection} handleRemoveOfEducationSection={handleRemoveOfEducationSection} handleEndOfStudy={handleEndOfStudy} handleStartOfStudy={handleStartOfStudy} handleTitleOfStudy={handleTitleOfStudy} handleSchoolName={handleSchoolName} mode={mode} inputs={educationOnly} />
+        <Experience inputs={experiencenOnly} handleCompanyName={handleCompanyName} mode={mode}/>
       </main>
       <button onClick={() => setMode(mode === "input" ? "preview" : "input")}>
         {mode === "input" ? "Submit" : "Edit"}
