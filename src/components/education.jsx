@@ -29,7 +29,8 @@ export default function Education({
     );
   } else if (mode === "input") {
     return (
-      <>
+      <fieldset className="education-section">
+        <legend>Education Section</legend>
         {inputs.map((el) => (
           <Fragment key={el.key}>
             <div className="input-profile">
@@ -78,7 +79,7 @@ export default function Education({
           </Fragment>
         ))}
         <button onClick={addNewSection}>ADD</button>
-      </>
+      </fieldset>
     );
   }
 }

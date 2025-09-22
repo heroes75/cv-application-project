@@ -233,28 +233,33 @@ function App() {
         mail={inputs[0].mail}
         address={inputs[0].address}
       />
-      <main className="container">
-        <Education
-          addNewSection={addEducationSection}
-          handleRemoveSection={handleRemoveSection}
-          handleEndOfStudy={handleEndOfStudy}
-          handleStartOfStudy={handleStartOfStudy}
-          handleTitleOfStudy={handleTitleOfStudy}
-          handleSchoolName={handleSchoolName}
-          mode={mode}
-          inputs={inputs.filter((el) => el.section === "education")}
-        />
-        <Experience
-          handleRemoveSection={handleRemoveSection}
-          addNewSection={addExperienceSection}
-          handleStartOfJob={handleStartOfJob}
-          handleEndOfJob={handleEndOfJob}
-          handleMainResponsibility={handleMainResponsibility}
-          handlePositionTitle={handlePositionTitle}
-          inputs={inputs.filter((el) => el.section === "experience")}
-          handleCompanyName={handleCompanyName}
-          mode={mode}
-        />
+      <main style={{display: mode === "input" ? "flex" : "grid", justifyContent: "center"}} className="container">
+        {mode === "preview" && <aside></aside>}
+        <section>
+          <div className="container">
+            <Education
+              addNewSection={addEducationSection}
+              handleRemoveSection={handleRemoveSection}
+              handleEndOfStudy={handleEndOfStudy}
+              handleStartOfStudy={handleStartOfStudy}
+              handleTitleOfStudy={handleTitleOfStudy}
+              handleSchoolName={handleSchoolName}
+              mode={mode}
+              inputs={inputs.filter((el) => el.section === "education")}
+            />
+            <Experience
+              handleRemoveSection={handleRemoveSection}
+              addNewSection={addExperienceSection}
+              handleStartOfJob={handleStartOfJob}
+              handleEndOfJob={handleEndOfJob}
+              handleMainResponsibility={handleMainResponsibility}
+              handlePositionTitle={handlePositionTitle}
+              inputs={inputs.filter((el) => el.section === "experience")}
+              handleCompanyName={handleCompanyName}
+              mode={mode}
+            />
+          </div>
+        </section>
       </main>
       <button onClick={() => setMode(mode === "input" ? "preview" : "input")}>
         {mode === "input" ? "Submit" : "Edit"}

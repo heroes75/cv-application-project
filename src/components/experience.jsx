@@ -24,6 +24,7 @@ export default function Experience({
                   <strong>{el.positionTitle}</strong>
                   <br />
                   <span>{el.companyName}</span>
+                  <br/>
                   <span>{el.mainResponsibility}</span>
                 </span>
               </li>
@@ -34,7 +35,8 @@ export default function Experience({
     );
   } else if (mode === "input") {
     return (
-      <div>
+      <fieldset className="experience-section">
+        <legend>Experience Section</legend>
         {inputs.map((el) => (
           <Fragment key={el.key}>
             <div className="input-profile">
@@ -90,7 +92,7 @@ export default function Experience({
           </Fragment>
         ))}
         <button onClick={addNewSection}>ADD</button>
-      </div>
+      </fieldset>
     );
   }
 }
