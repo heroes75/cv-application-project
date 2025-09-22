@@ -6,6 +6,10 @@ export default function Experience({
   inputs,
   handlePositionTitle,
   handleMainResponsibility,
+  handleStartOfJob,
+  handleEndOfJob,
+  addNewSection,
+  handleRemoveSection
 }) {
   if (mode === "preview") {
     return (
@@ -15,12 +19,12 @@ export default function Experience({
           {inputs.map((el) => (
             <Fragment key={el.key}>
               <li className="exp">
-                <span className="periode">2016 - 2024</span>
+                <span className="periode">{el.startOfJob.slice(5,7)}-{el.endOfJob.slice(0,4)} - {el.endOfJob.slice(5,7)}-{el.startOfJob.slice(0,4)}</span>
                 <span className="desc">
                   <strong>{el.positionTitle}</strong>
-                  <span>{el.mainResponsibility}</span>
                   <br />
                   <span>{el.companyName}</span>
+                  <span>{el.mainResponsibility}</span>
                 </span>
               </li>
             </Fragment>
@@ -56,23 +60,36 @@ export default function Experience({
             <div className="input-profile">
               <label htmlFor="main-responsibility">Main responsibility</label>
               <textarea
-                onChange={handleMainResponsibility}
+                onChange={(e) => handleMainResponsibility(e, el.key)}
                 name="main-responsibility"
                 id="main-responsibility"
                 value={el.mainResponsibility}
-                defaultValue="dasdas"
               />
             </div>
             <div className="input-profile">
               <label htmlFor="start-job">Start of Job</label>
-              <input type="date" name="start-job" id="start-job" />
+              <input
+                onChange={(e) => handleStartOfJob(e, el.key)}
+                value={el.startOfJob}
+                type="date"
+                name="start-job"
+                id="start-job"
+              />
             </div>
             <div className="input-profile">
               <label htmlFor="end-job">End of Job</label>
-              <input type="date" name="end-job" id="end-job" />
+              <input
+                onChange={(e) => handleEndOfJob(e, el.key)}
+                value={el.endOfJob}
+                type="date"
+                name="end-job"
+                id="end-job"
+              />
             </div>
+            <button onClick={() => handleRemoveSection(el.key)}>remove</button>
           </Fragment>
         ))}
+        <button onClick={addNewSection}>ADD</button>
       </div>
     );
   }

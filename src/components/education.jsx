@@ -7,7 +7,7 @@ export default function Education({
   handleTitleOfStudy,
   handleStartOfStudy,
   handleEndOfStudy,
-  handleRemoveOfEducationSection,
+  handleRemoveSection,
   addNewSection,
 }) {
   if (mode === "preview") {
@@ -18,18 +18,7 @@ export default function Education({
           {inputs.map((el) => (
             <li key={el.key} className="exp">
               <span className="periode">
-                {el.startOfStudy[5] +
-                  el.startOfStudy[6] +
-                  "-" +
-                  el.startOfStudy[2] +
-                  el.startOfStudy[3]}{" "}
-                -{" "}
-                {el.endOfStudy[5] +
-                  el.endOfStudy[6] +
-                  "-" +
-                  el.endOfStudy[2] +
-                  el.endOfStudy[3]}
-              </span>
+                {el.startOfStudy.slice(5,7)}-{el.startOfStudy.slice(0,4)} - {el.endOfStudy.slice(5,7)}-{el.endOfStudy.slice(0,4)}</span>
               <span className="desc">
                 {el.titleOfStudy}, <span>{el.schoolName}</span>
               </span>
@@ -83,7 +72,7 @@ export default function Education({
                 id="end-date"
               />
             </div>
-            <button onClick={() => handleRemoveOfEducationSection(el.key)}>
+            <button onClick={() => handleRemoveSection(el.key)}>
               remove
             </button>
           </Fragment>
