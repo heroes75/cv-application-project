@@ -39,10 +39,22 @@ function App() {
   const educationOnly = inputs.filter(el => el.section === "education")
   const experiencenOnly = inputs.filter(el => el.section === "experience")
   let nextIdOfEducation = educationOnly.length
-  function handleSchoolName(e, key) {
+  
+  function handleMainResponsibility(e, key) {
+      console.log(e.target.value);
     setInput(inputs.map(el => {
       if(el.key === key) {
-        return {...el, schoolName: e.target.value}
+        return {...el, mainResponsibility: e.target.value}
+      } else {
+        return el
+      }
+    }))
+  }
+  function handlePositionTitle(e, key) {
+    setInput(inputs.map(el => {
+      
+      if(el.key === key) {
+        return {...el, positionTitle: e.target.value}
       } else {
         return el
       }
@@ -52,6 +64,15 @@ function App() {
     setInput(inputs.map(el => {
       if(el.key === key) {
         return {...el, companyName: e.target.value}
+      } else {
+        return el
+      }
+    }))
+  }
+  function handleSchoolName(e, key) {
+    setInput(inputs.map(el => {
+      if(el.key === key) {
+        return {...el, schoolName: e.target.value}
       } else {
         return el
       }
@@ -148,7 +169,7 @@ function App() {
       />
       <main>
         <Education addNewSection={addEducationSection} handleRemoveOfEducationSection={handleRemoveOfEducationSection} handleEndOfStudy={handleEndOfStudy} handleStartOfStudy={handleStartOfStudy} handleTitleOfStudy={handleTitleOfStudy} handleSchoolName={handleSchoolName} mode={mode} inputs={educationOnly} />
-        <Experience inputs={experiencenOnly} handleCompanyName={handleCompanyName} mode={mode}/>
+        <Experience handleMainResponsibility={handleMainResponsibility} handlePositionTitle={handlePositionTitle} inputs={experiencenOnly} handleCompanyName={handleCompanyName} mode={mode}/>
       </main>
       <button onClick={() => setMode(mode === "input" ? "preview" : "input")}>
         {mode === "input" ? "Submit" : "Edit"}

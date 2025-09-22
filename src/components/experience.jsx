@@ -1,24 +1,30 @@
 import { Fragment } from "react";
 
-export default function Experience({ mode, handleCompanyName, inputs }) {
+export default function Experience({
+  mode,
+  handleCompanyName,
+  inputs,
+  handlePositionTitle,
+  handleMainResponsibility,
+}) {
   if (mode === "preview") {
     return (
       <article>
         <h2>Expérience</h2>
-        <ul class="top10">
+        <ul className="top10">
           {inputs.map((el) => (
             <Fragment key={el.key}>
-                <li class="exp">
-            <span class="periode">2016 - 2024</span>
-            <span class="desc">
-              <strong>Développeur Web Senior</strong>
-              <br />
-              <span>{el.companyName}</span>
-            </span>
-          </li>
+              <li className="exp">
+                <span className="periode">2016 - 2024</span>
+                <span className="desc">
+                  <strong>{el.positionTitle}</strong>
+                  <span>{el.mainResponsibility}</span>
+                  <br />
+                  <span>{el.companyName}</span>
+                </span>
+              </li>
             </Fragment>
           ))}
-          
         </ul>
       </article>
     );
@@ -29,18 +35,32 @@ export default function Experience({ mode, handleCompanyName, inputs }) {
           <Fragment key={el.key}>
             <div className="input-profile">
               <label htmlFor="company-name">Company name</label>
-              <input value={el.companyName} onChange={(e) => handleCompanyName(e, el.key)} type="text" name="company-name" id="company-name" />
+              <input
+                value={el.companyName}
+                onChange={(e) => handleCompanyName(e, el.key)}
+                type="text"
+                name="company-name"
+                id="company-name"
+              />
             </div>
             <div className="input-profile">
               <label htmlFor="position-title">Position title</label>
-              <input type="text" name="position-title" id="position-title" />
+              <input
+                onChange={(e) => handlePositionTitle(e, el.key)}
+                value={el.positionTitle}
+                type="text"
+                name="position-title"
+                id="position-title"
+              />
             </div>
             <div className="input-profile">
               <label htmlFor="main-responsibility">Main responsibility</label>
               <textarea
-                type="text"
+                onChange={handleMainResponsibility}
                 name="main-responsibility"
                 id="main-responsibility"
+                value={el.mainResponsibility}
+                defaultValue="dasdas"
               />
             </div>
             <div className="input-profile">
