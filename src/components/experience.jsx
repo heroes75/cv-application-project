@@ -1,16 +1,102 @@
-import { Fragment } from "react";
+import { Fragment, useState } from "react";
 
-export default function Experience({
-  mode,
-  handleCompanyName,
-  inputs,
-  handlePositionTitle,
-  handleMainResponsibility,
-  handleStartOfJob,
-  handleEndOfJob,
-  addNewSection,
-  handleRemoveSection
-}) {
+const experienceInitialState = [
+  {
+    companyName: "",
+    positionTitle: "",
+    mainResponsibility: "",
+    startOfJob: `${new Date().getFullYear()}-${
+      (new Date().getMonth() + 1 < 10 ? "0" : "") + (new Date().getMonth() + 1)
+    }-${new Date().getDate()}`,
+    endOfJob: "2026-09-09",
+    key: "exp-0",
+    section: "experience",
+  },
+];
+
+export default function Experience({ mode }) {
+  const [inputs, setInput] = useState(experienceInitialState);
+  const experienceOnly = inputs
+    .filter((el) => el.section === "experience")
+    .map((el) => el.key);
+  let nextIdOfExperience = experienceOnly.length;
+
+  function handleRemoveSection(key) {
+    setInput(inputs.filter((el) => el.key !== key));
+  }
+
+  function addExperienceSection() {
+    setInput([
+      ...inputs,
+      {
+        companyName: "",
+        positionTitle: "",
+        mainResponsibility: "",
+        startOfJob: `${new Date().getFullYear()}-${
+          (new Date().getMonth() + 1 < 10 ? "0" : "") +
+          (new Date().getMonth() + 1)
+        }-${new Date().getDate()}`,
+        endOfJob: "2026-09-09",
+        key: "exp-" + nextIdOfExperience,
+        section: "experience",
+      },
+    ]);
+  }
+  function handleStartOfJob(e, key) {
+    setInput(
+      inputs.map((el) => {
+        if (el.key === key) {
+          return { ...el, startOfJob: e.target.value };
+        } else {
+          return el;
+        }
+      })
+    );
+  }
+  function handleEndOfJob(e, key) {
+    setInput(
+      inputs.map((el) => {
+        if (el.key === key) {
+          return { ...el, endOfJob: e.target.value };
+        } else {
+          return el;
+        }
+      })
+    );
+  }
+  function handleMainResponsibility(e, key) {
+    setInput(
+      inputs.map((el) => {
+        if (el.key === key) {
+          return { ...el, mainResponsibility: e.target.value };
+        } else {
+          return el;
+        }
+      })
+    );
+  }
+  function handlePositionTitle(e, key) {
+    setInput(
+      inputs.map((el) => {
+        if (el.key === key) {
+          return { ...el, positionTitle: e.target.value };
+        } else {
+          return el;
+        }
+      })
+    );
+  }
+  function handleCompanyName(e, key) {
+    setInput(
+      inputs.map((el) => {
+        if (el.key === key) {
+          return { ...el, companyName: e.target.value };
+        } else {
+          return el;
+        }
+      })
+    );
+  }
   if (mode === "preview") {
     return (
       <article>
@@ -19,12 +105,15 @@ export default function Experience({
           {inputs.map((el) => (
             <Fragment key={el.key}>
               <li className="exp">
-                <span className="periode">{el.startOfJob.slice(5,7)}-{el.endOfJob.slice(0,4)} - {el.endOfJob.slice(5,7)}-{el.startOfJob.slice(0,4)}</span>
+                <span className="periode">
+                  {el.startOfJob.slice(5, 7)}-{el.endOfJob.slice(0, 4)} -{" "}
+                  {el.endOfJob.slice(5, 7)}-{el.startOfJob.slice(0, 4)}
+                </span>
                 <span className="desc">
                   <strong>{el.positionTitle}</strong>
                   <br />
                   <span>{el.companyName}</span>
-                  <br/>
+                  <br />
                   <span>{el.mainResponsibility}</span>
                 </span>
               </li>
@@ -91,7 +180,7 @@ export default function Experience({
             <button onClick={() => handleRemoveSection(el.key)}>remove</button>
           </Fragment>
         ))}
-        <button onClick={addNewSection}>ADD</button>
+        <button onClick={() => addExperienceSection()}>ADD</button>
       </fieldset>
     );
   }

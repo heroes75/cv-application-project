@@ -1,15 +1,93 @@
-import { Fragment } from "react";
+import { Fragment, useState } from "react";
 
+const educationInitialState = [{
+  schoolName: "",
+  titleOfStudy: "Certification Développeur Web Full Stack",
+  startOfStudy: `${new Date().getFullYear()}-${
+    (new Date().getMonth() + 1 < 10 ? "0" : "") + (new Date().getMonth() + 1)
+  }-${new Date().getDate()}`,
+  endOfStudy: "2026-09-09",
+  key: "educ-0",
+  section: "education",
+}];
 export default function Education({
   mode,
-  inputs,
-  handleSchoolName,
-  handleTitleOfStudy,
-  handleStartOfStudy,
-  handleEndOfStudy,
-  handleRemoveSection,
-  addNewSection,
+  //inputs,
+  // handleSchoolName,
+  // handleTitleOfStudy,
+  // handleStartOfStudy,
+  // handleEndOfStudy,
+  // handleRemoveSection,
+  // addNewSection,
 }) {
+  const [inputs, setInput] = useState(educationInitialState);
+  const educationOnly = inputs
+    .filter((el) => el.section === "education")
+    .map((el) => el.key);
+  let nextIdOfEducation = educationOnly.length;
+  function handleSchoolName(e, key) {
+    setInput(
+      inputs.map((el) => {
+        if (el.key === key) {
+          return { ...el, schoolName: e.target.value };
+        } else {
+          return el;
+        }
+      })
+    );
+  }
+  function handleTitleOfStudy(e, key) {
+    setInput(
+      inputs.map((el) => {
+        if (el.key === key) {
+          return { ...el, titleOfStudy: e.target.value };
+        } else {
+          return el;
+        }
+      })
+    );
+  }
+  function handleStartOfStudy(e, key) {
+    setInput(
+      inputs.map((el) => {
+        if (el.key === key) {
+          return { ...el, startOfStudy: e.target.value };
+        } else {
+          return el;
+        }
+      })
+    );
+  }
+  function handleEndOfStudy(e, key) {
+    setInput(
+      inputs.map((el) => {
+        if (el.key === key) {
+          return { ...el, endOfStudy: e.target.value };
+        } else {
+          return el;
+        }
+      })
+    );
+  }
+  function handleRemoveSection(key) {
+    setInput(inputs.filter((el) => el.key !== key));
+  }
+  function addEducationSection() {
+    setInput([
+      ...inputs,
+      {
+        schoolName: "",
+        titleOfStudy: "",
+        startOfStudy: `${new Date().getFullYear()}-${
+          (new Date().getMonth() + 1 < 10 ? "0" : "") +
+          (new Date().getMonth() + 1)
+        }-${new Date().getDate()}`,
+        endOfStudy: "2026-09-09",
+        key: "educ-" + nextIdOfEducation++,
+        section: "education",
+      },
+    ]);
+  }
   if (mode === "preview") {
     return (
       <article>
@@ -18,7 +96,9 @@ export default function Education({
           {inputs.map((el) => (
             <li key={el.key} className="exp">
               <span className="periode">
-                {el.startOfStudy.slice(5,7)}-{el.startOfStudy.slice(0,4)} - {el.endOfStudy.slice(5,7)}-{el.endOfStudy.slice(0,4)}</span>
+                {el.startOfStudy.slice(5, 7)}-{el.startOfStudy.slice(0, 4)} -{" "}
+                {el.endOfStudy.slice(5, 7)}-{el.endOfStudy.slice(0, 4)}
+              </span>
               <span className="desc">
                 {el.titleOfStudy}, <span>{el.schoolName}</span>
               </span>
@@ -73,12 +153,10 @@ export default function Education({
                 id="end-date"
               />
             </div>
-            <button onClick={() => handleRemoveSection(el.key)}>
-              remove
-            </button>
+            <button onClick={() => handleRemoveSection(el.key)}>remove</button>
           </Fragment>
         ))}
-        <button onClick={addNewSection}>ADD</button>
+        <button onClick={() => addEducationSection()}>ADD</button>
       </fieldset>
     );
   }

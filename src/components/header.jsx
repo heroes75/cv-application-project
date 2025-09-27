@@ -1,37 +1,57 @@
-export default function Header({
-  mode,
-  firstName,
-  lastName,
-  address,
-  phone,
-  mail,
-  handleFirstName,
-  handleLastName,
-  handleAddress,
-  handlePhone,
-  handleMail,
-}) {
+import { useState } from "react";
+
+const headerState = {
+  firstName: "",
+  lastName: "",
+  phone: "",
+  mail: "",
+  address: "",
+};
+
+export default function Header({ mode }) {
+  const [inputs, setInput] = useState(headerState);
+
+  function handleFirstName(e) {
+    setInput({ ...inputs, firstName: e.target.value });
+  }
+
+  function handleLastName(e) {
+    setInput({ ...inputs, lastName: e.target.value });
+  }
+
+  function handleAddress(e) {
+    setInput({ ...inputs, address: e.target.value });
+  }
+
+  function handlePhone(e) {
+    setInput({ ...inputs, phone: e.target.value });
+  }
+
+  function handleMail(e) {
+    setInput({ ...inputs, mail: e.target.value });
+  }
+
   if (mode === "preview") {
     return (
       <header>
         <ul className="container">
           <li>
             <h1>
-              <span id="prenom">{lastName}</span>
-              <span id="nom">{firstName}</span>
+              <span id="prenom">{inputs.lastName}</span>
+              <span id="nom">{inputs.firstName}</span>
             </h1>
           </li>
           <li>
             <strong>Adress</strong>
-            {address}
+            {inputs.address}
           </li>
           <li>
             <strong>Phone</strong>
-            {phone}
+            {inputs.phone}
           </li>
           <li>
             <strong>Mail</strong>
-            {mail}
+            {inputs.mail}
           </li>
         </ul>
       </header>
@@ -44,7 +64,7 @@ export default function Header({
           <label htmlFor="firstName">first Name</label>
           <input
             onChange={(e) => handleFirstName(e)}
-            value={firstName}
+            value={inputs.firstName}
             className="firstName"
             id="firstName"
             type="text"
@@ -54,7 +74,7 @@ export default function Header({
           <label htmlFor="lastName">last Name</label>
           <input
             onChange={(e) => handleLastName(e)}
-            value={lastName}
+            value={inputs.lastName}
             className="lastName"
             id="lastName"
             type="text"
@@ -64,7 +84,7 @@ export default function Header({
           <label htmlFor="address">address</label>
           <input
             onChange={(e) => handleAddress(e)}
-            value={address}
+            value={inputs.address}
             className="address"
             id="address"
             type="text"
@@ -74,7 +94,7 @@ export default function Header({
           <label htmlFor="phone">phone</label>
           <input
             onChange={(e) => handlePhone(e)}
-            value={phone}
+            value={inputs.phone}
             className="phone"
             id="phone"
             type="text"
@@ -84,7 +104,7 @@ export default function Header({
           <label htmlFor="mail">mail</label>
           <input
             onChange={(e) => handleMail(e)}
-            value={mail}
+            value={inputs.mail}
             className="mail"
             id="mail"
             type="text"
